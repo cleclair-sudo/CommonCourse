@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - AI Learning{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/course.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="course-container" style="--course-color: {{ course.color }}">
+    {% if show_toggle %}
+    <button class="theme-toggle corner" id="themeToggle" type="button"></button>
+    {% endif %}
+    <!-- Header -->
+    <div class="course-header" id="courseHeader">
+        <div class="header-content">
+            <a href="/" class="back-button">← Back</a>
+            <div class="header-title">
+                <span class="course-icon">{{ course.icon }}</span>
+                <h1>{{ course.title }}</h1>
+            </div>
+            <p class="course-subtitle">{{ course.subtitle }}</p>
+        </div>
+        <div class="progress-bar-container" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="course-content">
+        <div class="modules-container">
+            <!-- Modules will be loaded here -->
+            <div id="modulesContainer"></div>
+        </div>
+
+        <!-- Activity Display -->
+        <div class="activity-panel" id="activityPanel">
+            <div class="activity-content">
+                <div class="question-container">
+                    <h2 id="questionTitle" tabindex="-1"></h2>
+                    <div id="optionsContainer" class="options-container"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Results Modal -->
+    <dialog class="modal" id="resultModal" aria-labelledby="resultTitle">
+        <div class="modal-content">
+            <div class="result-icon" id="resultIcon"></div>
+            <h2 id="resultTitle" tabindex="-1"></h2>
+            <p id="resultMessage"></p>
+            <p id="resultExplanation" class="explanation"></p>
+            <button class="btn btn-primary" id="nextButton">Continue</button>
+        </div>
+    </dialog>
+
+    <!-- Course Complete Modal -->
+    <dialog class="modal" id="completeModal" aria-labelledby="completeTitle">
+        <div class="modal-content">
+            <h2 id="completeTitle" tabindex="-1">Course complete</h2>
+            <p>You've completed {{ course.title }}.</p>
+            <div class="completion-stats">
+                <div class="stat">
+                    <span class="stat-number" id="completedCount">0</span>
+                    <span class="stat-label">Modules Complete</span>
+                </div>
+            </div>
+            <div class="button-group">
+                <a href="/" class="btn btn-primary">Back to Pathways</a>
+                <button class="btn btn-secondary" id="retakeButton">Retake This Path</button>
+            </div>
+        </div>
+    </dialog>
+</div>
+
+<script>
+    const courseData = {{ course | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/course.js') }}"></script>
+{% endblock %}
